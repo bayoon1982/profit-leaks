@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Готовое сообщение клиенту: вернуть, попросить друга, извиниться</title>
+<meta name="description" content="Выберите сферу и случай, и получите готовый текст для клиента. Правьте и отправляйте в мессенджер за минуту.">
+<style>
+  :root{
+    --paper:#f6f1e7; --card:#fffdf8; --ink:#1d1a16; --muted:#6b645a; --line:#ddd4c3;
+    --accent:#b83c0a; --chip:#efe7d6;
+    --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 64px}
+  h1{font:600 clamp(28px,5vw,42px)/1.12 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
+  .lead{color:var(--muted);max-width:56ch;margin:0 0 26px}
+  .grid{display:grid;gap:22px;grid-template-columns:1fr}
+  @media(min-width:900px){.grid{grid-template-columns:400px 1fr;align-items:start}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+  fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}
+  legend{font:600 17px/1.3 var(--serif);padding:0;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;width:1px;height:1px}
+  .chips label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #bfb5a1;border-radius:4px;background:#fff;cursor:pointer;font-size:15px;line-height:1.25}
+  .chips input:checked + label{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chips input:focus-visible + label{outline:3px solid var(--ink);outline-offset:2px}
+  .chips.col label{width:100%}
+  .fl{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+  .hint{font-weight:400;color:var(--muted)}
+  input[type=text],textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #bfb5a1;border-radius:4px;background:#fff;color:var(--ink);min-height:44px}
+  textarea{resize:vertical;line-height:1.5}
+  input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  button,.btn{font:inherit;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:4px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button:hover,.btn:hover{filter:brightness(.95)}
+  h2{font:600 20px/1.2 var(--serif);margin:0 0 6px}
+  .empty{color:var(--muted);margin:6px 0 0}
+  .variant{padding:16px 0;border-top:1px solid var(--line)}
+  .variant:first-of-type{border-top:0;padding-top:8px}
+  .variant h3{font:600 15px/1.3 var(--sans);margin:0 0 8px;color:var(--muted);text-transform:none}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .tip{margin-top:6px;padding:14px 16px;background:#f1eadb;border-radius:6px}
+  .tip b{display:block;margin-bottom:2px}
+  .small{font-size:13px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.on{opacity:1}
+  footer{margin-top:26px;color:var(--muted);font-size:13px;max-width:70ch}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Готовое сообщение клиенту</h1>
+  <p class="lead">Выберите, чем вы занимаетесь и что нужно сделать. Получите три варианта текста: правьте и отправляйте клиенту в мессенджер.</p>
+
+  <div class="grid">
+    <section class="card" aria-label="Что нужно">
+      <fieldset>
+        <legend>1. Чем вы занимаетесь</legend>
+        <div class="chips" id="niches" role="radiogroup"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Что нужно сделать</legend>
+        <div class="chips col" id="cases" role="radiogroup"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Уточните, если хотите</legend>
+        <label class="fl" for="name">Имя клиента <span class="hint">(по желанию)</span></label>
+        <input type="text" id="name" autocomplete="off" placeholder="например, Анна">
+        <label class="fl" for="place">Название вашего места <span class="hint">(по желанию, пойдёт подписью)</span></label>
+        <input type="text" id="place" autocomplete="off" placeholder="например, Студия «Лето»">
+        <label class="fl" for="offer" id="offerLabel">Что предлагаете <span class="hint">(по желанию)</span></label>
+        <input type="text" id="offer" autocomplete="off" placeholder="сначала выберите сферу и случай">
+        <p class="small" style="margin:8px 0 0">Если поля пустые, тексты всё равно получатся: без имён и условий.</p>
+      </fieldset>
+    </section>
+
+    <section class="card" aria-live="polite" aria-labelledby="h-out">
+      <h2 id="h-out">Ваш текст</h2>
+      <div id="out"></div>
+    </section>
+  </div>
+
+  <footer>
+    Тексты собираются на вашем устройстве, ничего никуда не отправляется. Они нейтральные по роду: можно писать и от мужчины, и от женщины.
+    <br><button type="button" id="shareTool" style="margin-top:10px">Скопировать ссылку на эту страницу</button>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ВСЁ, ЧТО МОЖНО МЕНЯТЬ, ЛЕЖИТ ЗДЕСЬ, ВЫШЕ ЛОГИКИ.
+   Сферы, случаи, подсказки и советы — обычные данные. Новую сферу или случай
+   добавляют одной записью, код ниже не трогают. Чисел и «статистики» здесь нет. */
+
+const NICHES = [
+  { id:'salon',   name:'Салон красоты',        noun:'визит',
+    ex:{ back:'скидка на уход за волосами', friend:'скидка на первую услугу', apology:'переделаем бесплатно в удобное для вас время', upsell:'уход для волос после окрашивания', thanks:'скидка на второй визит' } },
+  { id:'cafe',    name:'Кафе или ресторан',    noun:'визит',
+    ex:{ back:'десерт к кофе в подарок', friend:'кофе в подарок при первом заказе', apology:'заменим блюдо и вернём за него деньги', upsell:'десерт к вашему кофе', thanks:'кофе в подарок при следующем визите' } },
+  { id:'fitness', name:'Фитнес или спорт',     noun:'визит',
+    ex:{ back:'бесплатная пробная тренировка', friend:'гостевое занятие бесплатно', apology:'вернём пропущенное занятие в абонемент', upsell:'персональная тренировка со скидкой', thanks:'консультация тренера бесплатно' } },
+  { id:'dental',  name:'Клиника или стоматология', noun:'приём',
+    ex:{ back:'бесплатный осмотр', friend:'скидка на первый приём', apology:'бесплатно исправим и разберём, что пошло не так', upsell:'профессиональная чистка', thanks:'бесплатная проверка после лечения' } },
+  { id:'shop',    name:'Магазин',              noun:'заказ',
+    ex:{ back:'скидка на следующую покупку', friend:'скидка другу на первый заказ', apology:'заменим товар или вернём деньги', upsell:'аксессуар к вашей покупке', thanks:'скидка на следующий заказ' } },
+  { id:'repair',  name:'Ремонт или мастерская', noun:'заказ',
+    ex:{ back:'бесплатный замер', friend:'скидка знакомым на работы', apology:'приедем и исправим бесплатно', upsell:'доставка материалов к вашему заказу', thanks:'бесплатная проверка работ после завершения' } },
+  { id:'other',   name:'Другое',               noun:'визит',
+    ex:{ back:'скидка на следующий визит', friend:'скидка другу на первый визит', apology:'исправим за наш счёт', upsell:'дополнение к вашему заказу', thanks:'скидка на следующий раз' } }
+];
+
+/* Случаи. label — кнопка; field — подпись поля «что предлагаете»; tip — совет «когда отправлять».
+   Советы без цифр: сроки зависят от вашего дела, вы знаете их лучше всех. */
+const CASES = [
+  { id:'back',    label:'Вернуть давнего клиента',        field:'Что предложите, чтобы вернулся',
+    tip:'Пишите тому, кто пропустил свой обычный срок визита. Лично, а не рассылкой на всех. Одно сообщение, не три подряд.' },
+  { id:'friend',  label:'Попросить привести друга',       field:'Что получит друг',
+    tip:'Просите сразу после визита, пока человеку хорошо, а не через месяц. Скидку делайте и другу, и тому, кто привёл.' },
+  { id:'apology', label:'Извиниться за ошибку',           field:'Что делаете, чтобы исправить',
+    tip:'Отвечайте в тот же день. Не оправдывайтесь, сразу назовите решение: оно важнее извинения.' },
+  { id:'upsell',  label:'Предложить добавку к заказу',    field:'Что предлагаете добавить',
+    tip:'Предлагайте одну добавку, а не список. Лучше ту, которую чаще всего берут к этому заказу.' },
+  { id:'thanks',  label:'Поблагодарить после первого визита', field:'Что предложите на следующий раз',
+    tip:'Отправьте в тот же день или на следующий, пока клиент помнит. Вопрос «всё ли понравилось» часто вскрывает проблему раньше, чем она станет отзывом.' }
+];
+
+const TONES = ['Тепло','Коротко','Прямо'];
+
+/* Сборка текста. Пустые поля не оставляют скобок и «дырок». Везде двоеточие после
+   предложения, поэтому любая формулировка предложения подходит по падежу. */
+function build(caseId, tone, v){
+  const g = v.name ? `Здравствуйте, ${v.name}!` : 'Здравствуйте!';
+  /* Название места не склоняем (по-русски это ломает фразу): оно идёт подписью в конце. */
+  const at = 'у нас';
+  const o = v.offer;
+  const T = {
+    back: [
+      `${g} Давно вас не видели ${at}. Как у вас дела?${o?` Для вас у нас есть: ${o}.`:''} Будем рады, если заглянете. Напишите, когда удобно, и мы подберём время.`,
+      `${g} Давно не виделись.${o?` Для вас: ${o}.`:''} Заходите, когда будет удобно.`,
+      `${g} Вы давно не были ${at}.${o?` Сейчас можем предложить: ${o}.`:''} Записать вас на ближайшее удобное время?`
+    ],
+    friend: [
+      `${g} Спасибо, что вы с нами. Если вам нравится ${at}, будем благодарны, если расскажете друзьям.${o?` Для вашего друга: ${o}.`:' Просто перешлите им это сообщение.'}`,
+      `${g} Знаете, кому у нас понравится? Приведите друга.${o?` Для него: ${o}.`:''} Нам будет приятно.`,
+      `${g} Если вам понравилось ${at}, порекомендуйте нас знакомым.${o?` Для них: ${o}.`:''} Достаточно переслать это сообщение или назвать ваше имя, когда друг придёт.`
+    ],
+    apology: [
+      `${g} Мы услышали, что в этот раз получилось не так, как должно. Нам жаль.${o?` Что мы делаем: ${o}. Напишите, как вам удобнее решить это.`:' Расскажите, что случилось, и мы всё исправим.'}`,
+      `${g} Нам жаль, что так вышло.${o?` Что делаем: ${o}.`:' Расскажите, что случилось, мы исправим.'}`,
+      `${g} Вы остались недовольны, и мы хотим это исправить.${o?` Предлагаем: ${o}.`:''} Напишите, как вам удобнее решить вопрос.`
+    ],
+    upsell: [
+      `${g} Спасибо за ваш заказ.${o?` К нему очень подойдёт: ${o}.`:' Хотите, подберём то, что подойдёт к вашему заказу?'} Если интересно, дайте знать.`,
+      `${g}${o?` К вашему заказу подойдёт: ${o}.`:' Можем подобрать добавку к вашему заказу.'} Добавить?`,
+      `${g}${o?` К вашему заказу предлагаем: ${o}.`:' Есть добавка к вашему заказу.'} Добавить сейчас или оставить как есть?`
+    ],
+    thanks: [
+      `${g} Спасибо, что выбрали нас в первый раз. Нам было приятно с вами познакомиться. Как всё прошло, всё ли понравилось?${o?` В следующий раз для вас: ${o}.`:''}`,
+      `${g} Спасибо, что были у нас. Всё ли понравилось?${o?` В следующий раз: ${o}.`:''}`,
+      `${g} Спасибо за первый ${v.noun}. Подскажите, что понравилось и что можно сделать лучше?${o?` На следующий раз для вас: ${o}.`:''}`
+    ]
+  };
+  return T[caseId][tone] + (v.place ? `\n\n${v.place}` : '');
+}
+
+const $ = id => document.getElementById(id);
+const state = { niche:'', cse:'' };
+
+function chips(host, items, key, namePrefix){
+  host.innerHTML = items.map(i =>
+    `<input type="radio" name="${namePrefix}" id="${namePrefix}-${i.id}" value="${i.id}"><label for="${namePrefix}-${i.id}">${i.name||i.label}</label>`).join('');
+  host.addEventListener('change', e => { state[key] = e.target.value; refresh(); save(); });
+}
+
+function clean(s){ return s.replace(/[«»"]/g,'').replace(/\s+/g,' ').trim(); }
+function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function endTrim(s){ return s.replace(/[.\s]+$/,''); }
+
+function refresh(){
+  const niche = NICHES.find(n => n.id === state.niche);
+  const cs = CASES.find(c => c.id === state.cse);
+  $('offerLabel').innerHTML = `${cs ? cs.field : 'Что предлагаете'} <span class="hint">(по желанию)</span>`;
+  $('offer').placeholder = niche && cs ? `например: ${niche.ex[cs.id]}` : 'сначала выберите сферу и случай';
+  const out = $('out');
+  if (!niche || !cs){
+    out.innerHTML = `<p class="empty">Выберите сферу и случай слева, и здесь появятся три готовых текста.</p>`;
+    return;
+  }
+  const v = { name: cap(clean($('name').value)), place: $('place').value.replace(/\s+/g,' ').trim(), offer: endTrim(clean($('offer').value)), noun: niche.noun };
+  out.innerHTML = TONES.map((t,i) => `
+    <div class="variant">
+      <h3>${t}</h3>
+      <label class="fl" for="t${i}" style="position:absolute;left:-9999px">Текст, вариант «${t}»</label>
+      <textarea id="t${i}" rows="4">${esc(build(cs.id, i, v))}</textarea>
+      <div class="acts">
+        <button type="button" class="primary" data-copy="t${i}">Скопировать</button>
+        <a class="btn" target="_blank" rel="noopener" data-wa="t${i}" href="#">Открыть в WhatsApp</a>
+      </div>
+    </div>`).join('') + `
+    <div class="tip"><b>Когда отправлять</b>${cs.tip}</div>`;
+  out.querySelectorAll('textarea').forEach(autosize);
+  out.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy($(b.dataset.copy).value, 'Текст скопирован'));
+  out.querySelectorAll('[data-wa]').forEach(a => {
+    const upd = () => a.href = 'https://wa.me/?text=' + encodeURIComponent($(a.dataset.wa).value);
+    upd(); $(a.dataset.wa).addEventListener('input', upd);
+  });
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function autosize(t){ const f=()=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}; f(); t.addEventListener('input',f); }
+
+function copy(text, msg){
+  const done = () => toast(msg);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fb(text, done));
+  else fb(text, done);
+}
+function fb(text, done){ const t=document.createElement('textarea'); t.value=text; t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try{document.execCommand('copy')}catch(e){} t.remove(); done(); }
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),1800); }
+
+/* В адресе хранятся только сфера и случай. Имена клиентов в ссылку не попадают. */
+function save(){ const p=new URLSearchParams(); if(state.niche)p.set('n',state.niche); if(state.cse)p.set('c',state.cse); history.replaceState(null,'','#'+p); }
+function load(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  const n = p.get('n'), c = p.get('c');
+  if (NICHES.some(x=>x.id===n)){ state.niche=n; $('niche-'+n).checked=true; }
+  if (CASES.some(x=>x.id===c)){ state.cse=c; $('case-'+c).checked=true; }
+}
+
+chips($('niches'), NICHES, 'niche', 'niche');
+chips($('cases'), CASES, 'cse', 'case');
+['name','place','offer'].forEach(id => $(id).addEventListener('input', refresh));
+$('shareTool').onclick = () => copy(location.href.split('#')[0], 'Ссылка скопирована');
+load(); refresh();
+</script>
+</body>
+</html>
